@@ -96,6 +96,14 @@
   }
 
   h4 { text-align:justify; }
+  
+  glass-button{
+  touch-action: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
 </style>
 </head>
 <body>
@@ -104,8 +112,13 @@
 <h4>Para reproducir desde una pista diferente pulse sobre ella.<br><font color="#ff0000">Es posible que la autorreproducción no funcione correctamente en segundo plano.<br><a href="https://www.google.es/chrome/">La autorreproducción pude no funcionar correctamente en Safari.</a><br>Algunas pistas no están disponibles por motivos de Copyright.</font></h4>
 
 <div class="floatingButtons">
-  <button id="playAllBtn">Play</button>
-  <button id="stopAllBtn">Stop</button>
+<glass-button id="playAllBtn" class="playBtn" material="clear" appearance="dark">
+  <span>Play</span>
+</glass-button>
+
+<glass-button id="stopAllBtn" class="stopBtn" material="clear" appearance="dark">
+  <span>Stop</span>
+</glass-button>
 </div>
 
 <div class="gallery" id="playlist">
@@ -428,6 +441,11 @@ document.querySelectorAll(".floatingButtons button").forEach(elemento => {
 
   attachPress(elemento, superficie);
 });
+</script>
+
+<script
+  type="module"
+  src="https://cdn.jsdelivr.net/npm/glassy-liquid@0.1/dist/glassy-liquid.min.js">
 </script>
 
 </body>
