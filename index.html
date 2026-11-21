@@ -400,5 +400,35 @@ document.getElementById("stopAllBtn").onclick = ()=>{
 playlist.forEach((card,i)=>{ card.onclick=()=>{ playTrack(i); }; });
 </script>
 
+
+<script type="module">
+import {
+  glass,
+  attachPress
+} from "https://cdn.jsdelivr.net/npm/glassy-liquid@0.1.0/+esm";
+
+// TARJETAS MUSICALES
+document.querySelectorAll(".musicCard").forEach(elemento => {
+  glass(elemento, {
+    radius: 10,
+    material: "regular",
+    appearance: "dark",
+    refraction: 18
+  });
+});
+
+// BOTONES PLAY Y STOP
+document.querySelectorAll(".floatingButtons button").forEach(elemento => {
+  const superficie = glass(elemento, {
+    radius: 10,
+    material: "clear",
+    appearance: "dark",
+    refraction: 18
+  });
+
+  attachPress(elemento, superficie);
+});
+</script>
+
 </body>
 </html>
